@@ -133,7 +133,7 @@ export function createContext(program: Program): PluginWrapperContext {
         todoPattern: rules['todo-pattern'] ? new RegExp(rules['todo-pattern']) : /TODO|todo|FIXME/,
         globals,
         ignores: (file: BscFile) => {
-            return !file || ignorePatterns.some(pattern => minimatch(file.pathAbsolute, pattern));
+            return !file || ignorePatterns.some(pattern => minimatch(file.pathAbsolute, pattern, { dot: true }));
         },
         fix,
         fixAll,

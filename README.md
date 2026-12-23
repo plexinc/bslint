@@ -112,7 +112,8 @@ skip ignored files when running the extra linting rules.
 *Note: it won't remove issues reported by the compiler itself!*
 
 Format should follow "glob search" rules, as implemented in
-[minimatch](https://www.npmjs.com/package/minimatch) module.
+[minimatch](https://www.npmjs.com/package/minimatch) module. Patterns also match
+files and folders starting with a dot (minimatch's `dot` option is enabled).
 
 Examples:
 
