@@ -107,4 +107,30 @@ describe('resolveContext', () => {
         expect(context.ignores(file2)).equals(false);
         expect(context.ignores(file3)).equals(true);
     });
+
+    it('should ignore files under hidden directories', () => {
+        const program = new Program({
+            ignores: ['3rdParty/**/*']
+        } as any);
+        const context = createContext(program);
+        const file1 = new BrsFile('/home/.cache/.worktrees/app/components/3rdParty/lib/vendored.brs', 'pkg://vendored.brs', program);
+        const file2 = new BrsFile('/home/.cache/.worktrees/app/components/main.brs', 'pkg://main.brs', program);
+
+        expect(context.ignores(file1)).equals(true);
+        expect(context.ignores(file2)).equals(false);
+    });
+
+    it('should ignore hidden files and directories inside an ignored directory', () => {
+        const program = new Program({
+            ignores: ['lib/**/*']
+        } as any);
+        const context = createContext(program);
+        const file1 = new BrsFile('/app/components/lib/.generated/a.brs', 'pkg://a.brs', program);
+        const file2 = new BrsFile('/app/components/lib/.hidden.brs', 'pkg://.hidden.brs', program);
+        const file3 = new BrsFile('/app/components/.generated/a.brs', 'pkg://a.brs', program);
+
+        expect(context.ignores(file1)).equals(true);
+        expect(context.ignores(file2)).equals(true);
+        expect(context.ignores(file3)).equals(false);
+    });
 });
